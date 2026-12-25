@@ -433,7 +433,7 @@
     $("#slideSongRight").addEventListener("click", () => songCarousel.scrollBy({ left: 240, behavior: "smooth" }));
 
     $$(".media-cover img").forEach((image) => image.addEventListener("error", () => {
-      image.hidden = true;
+      image.style.display = "none";
       image.nextElementSibling.style.display = "block";
     }));
 
