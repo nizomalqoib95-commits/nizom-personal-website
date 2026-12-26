@@ -1,503 +1,2064 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#04060b">
-  <meta name="description" content="Website pribadi M. Nizom Al Qoib — cerita, pendidikan, musik, film favorit, dan kontak.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>M. Nizom Al Qoib — Website Pribadi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f4f7fb;
-      --mesh-1: rgba(37, 99, 235, .08);
-      --mesh-2: rgba(14, 165, 233, .06);
-      --dot: rgba(15, 23, 42, .05);
-      --surface: #fff;
-      --soft: #eef3f9;
+      --bg-mesh-1: rgba(37, 99, 235, 0.08);
+      --bg-mesh-2: rgba(14, 165, 233, 0.06);
+      --dot-color: rgba(15, 23, 42, 0.05);
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
       --text: #0f172a;
       --muted: #475569;
       --border: #dce4ef;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --accent-soft: #e8efff;
-      --header: rgba(255, 255, 255, .88);
-      --shadow: 0 10px 30px rgba(15, 23, 42, .06);
-      --shadow-hover: 0 16px 36px rgba(37, 99, 235, .14);
+      --header-bg: rgba(255, 255, 255, 0.88);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 16px 36px rgba(37, 99, 235, 0.14);
     }
+
     [data-theme="dark"] {
       --bg: #04060b;
-      --mesh-1: rgba(59, 130, 246, .16);
-      --mesh-2: rgba(14, 165, 233, .11);
-      --dot: rgba(148, 163, 184, .075);
-      --surface: rgba(12, 16, 26, .94);
-      --soft: rgba(20, 26, 40, .92);
+      --bg-mesh-1: rgba(59, 130, 246, 0.16);
+      --bg-mesh-2: rgba(14, 165, 233, 0.11);
+      --dot-color: rgba(148, 163, 184, 0.075);
+      --surface: rgba(12, 16, 26, 0.92);
+      --surface-soft: rgba(20, 26, 40, 0.9);
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: #1e293b;
       --accent: #3b82f6;
       --accent-hover: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, .16);
-      --header: rgba(4, 6, 11, .84);
-      --shadow: 0 14px 36px rgba(0, 0, 0, .55);
-      --shadow-hover: 0 16px 38px rgba(59, 130, 246, .2);
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --header-bg: rgba(4, 6, 11, 0.82);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      --shadow-hover: 0 16px 38px rgba(59, 130, 246, 0.24);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      overflow-x: hidden;
-      color: var(--text);
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 75% 45% at 15% 0%, var(--mesh-1), transparent 65%),
-        radial-gradient(ellipse 65% 40% at 88% 12%, var(--mesh-2), transparent 65%),
-        radial-gradient(var(--dot) 1px, transparent 1px);
+        radial-gradient(ellipse 75% 45% at 15% 0%, var(--bg-mesh-1), transparent 65%),
+        radial-gradient(ellipse 65% 40% at 88% 12%, var(--bg-mesh-2), transparent 65%),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 24px 24px;
       background-attachment: fixed;
-      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--text);
       line-height: 1.75;
-      transition: background-color .25s ease, color .25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
     }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; }
-    button { cursor: pointer; }
-    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
-    .scroll-progress { position: fixed; z-index: 70; inset: 0 auto auto 0; width: 0; height: 3px; background: linear-gradient(90deg, var(--accent), #38bdf8); }
-    header { position: sticky; top: 0; z-index: 50; background: var(--header); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
-    .nav-wrap { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: inline-flex; align-items: center; gap: 2px; font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
-    .brand span { color: var(--accent); }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
-    .nav-links { display: flex; align-items: center; gap: 13px; color: var(--muted); font-size: .8rem; font-weight: 600; }
-    .nav-links a { white-space: nowrap; transition: color .2s ease; }
-    .nav-links a:hover { color: var(--accent); }
-    .icon-btn { padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--soft); color: var(--text); font-size: .82rem; font-weight: 600; }
-    .menu-btn { display: none; }
-    .hero { padding: 54px 0 34px; }
-    .hero-card, .story-card, .edu-card, .card, .playlist-banner, .greeting-info-card, .greeting-form-card, .contact-item {
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      z-index: 70;
+      transition: width 0.1s linear;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .icon-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 34px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), #38bdf8, transparent);
+      opacity: 0.9;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(59, 130, 246, 0.22);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.18); }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-copy p:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.38);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .profile-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    /* Logo Profil NQ + PD */
+    .logo-emblem {
+      width: 108px;
+      height: 108px;
+      border-radius: 26px;
+      border: 2px solid var(--accent);
+      background: linear-gradient(155deg, rgba(59, 130, 246, 0.24), rgba(15, 23, 42, 0.95));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
+    }
+
+    .logo-emblem:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(59, 130, 246, 0.38);
+    }
+
+    .logo-main {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .logo-sub {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      line-height: 1.2;
+      color: #60a5fa;
+    }
+
+    .profile-name {
+      font-size: 1.16rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .profile-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .info-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-list span:first-child {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .info-list span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 1.56rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 780px;
+    }
+
+    /* Deskripsi Pribadi */
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--accent), #38bdf8);
+    }
+
+    .story-block {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .story-block:hover {
+      border-color: var(--accent);
+    }
+
+    .story-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-label {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .story-card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      margin: 0;
+    }
+
+    .story-highlight {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Riwayat Pendidikan */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .edu-step {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .edu-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .edu-level {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .edu-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .edu-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .edu-detail {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Grid & Cards */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.28rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.09rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Spotify Banner & Carousel (Lagu) */
+    .playlist-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .playlist-meta h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .playlist-meta p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .media-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .media-count {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .media-carousel {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 8px 4px 18px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) transparent;
+      flex: 1;
+    }
+
+    .media-carousel::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .media-carousel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .media-carousel::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .media-carousel::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    .media-card {
+      flex: 0 0 220px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .media-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .media-card.hidden {
+      display: none;
+    }
+
+    .media-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.28), rgba(15, 23, 42, 0.95));
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .media-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-cover-fallback {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.92);
+      text-transform: uppercase;
+      padding: 0 10px;
+      text-align: center;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(4, 6, 11, 0.75);
+      backdrop-filter: blur(6px);
+      color: #60a5fa;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .media-info {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .media-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .media-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .media-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .media-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .carousel-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--surface);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .carousel-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .carousel-btn:active {
+      transform: scale(0.92);
+    }
+
+    @media (max-width: 640px) {
+      .carousel-btn {
+        display: none;
+      }
+
+      .media-card {
+        flex: 0 0 185px;
+      }
+    }
+
+    /* Kartu Ucapan / Pesan Pengunjung */
+    .greeting-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .greeting-info-card,
+    .greeting-form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
       box-shadow: var(--shadow);
     }
-    .hero-card { position: relative; display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: 36px; overflow: hidden; padding: 42px; border-radius: 24px; }
-    .hero-card::before { position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, transparent, var(--accent), #38bdf8, transparent); content: ""; }
-    .status-pill { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; padding: 6px 14px; border: 1px solid rgba(59, 130, 246, .22); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .82rem; font-weight: 700; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, .2); animation: pulse 2s infinite; }
-    @keyframes pulse { 50% { opacity: .65; transform: scale(1.18); } }
-    h1 { margin: 0 0 14px; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.18; }
-    .hero-copy p { margin: 0 0 14px; color: var(--muted); font-size: .96rem; }
-    .hero-copy p:last-of-type { margin-bottom: 22px; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 17px; border: 1px solid var(--border); border-radius: 11px; background: var(--soft); color: var(--text); font-size: .88rem; font-weight: 700; transition: transform .15s ease, border-color .2s ease, background .2s ease; }
-    .btn:hover { border-color: var(--accent); }
-    .btn:active { transform: scale(.97); }
-    .btn-primary { border-color: var(--accent); background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(59, 130, 246, .24); }
-    .btn-primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
-    .profile-box { padding: 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--soft); }
-    .logo-emblem { display: flex; width: 102px; height: 102px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin-bottom: 15px; border: 2px solid var(--accent); border-radius: 25px; background: linear-gradient(155deg, rgba(59, 130, 246, .3), rgba(15, 23, 42, .95)); box-shadow: 0 8px 24px rgba(59, 130, 246, .2); }
-    .logo-main { color: #fff; font-size: 1.8rem; font-weight: 800; line-height: 1; }
-    .logo-sub { color: #60a5fa; font-size: .75rem; font-weight: 800; letter-spacing: .24em; }
-    .profile-name { margin-bottom: 1px; font-size: 1.1rem; font-weight: 700; }
-    .profile-sub { margin-bottom: 14px; color: var(--muted); font-size: .88rem; }
-    .info-list { margin: 0; padding: 0; list-style: none; font-size: .85rem; }
-    .info-list li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); }
-    .info-list li span:first-child { flex-shrink: 0; color: var(--muted); }
-    .info-list li span:last-child { text-align: right; font-weight: 600; }
-    section { padding: 34px 0; }
-    .section-header { margin-bottom: 20px; }
-    .section-title { margin: 0 0 5px; font-size: 1.55rem; font-weight: 800; letter-spacing: -.02em; }
-    .section-desc { max-width: 780px; margin: 0; color: var(--muted); font-size: .94rem; }
-    .story-card { position: relative; overflow: hidden; padding: 28px 30px; border-radius: 22px; }
-    .story-card::before { position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, var(--accent), #38bdf8); content: ""; }
-    .story-block { margin-bottom: 12px; padding: 13px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--soft); }
-    .story-block:last-child { margin-bottom: 0; }
-    .story-label { display: inline-block; margin-bottom: 3px; color: var(--accent); font-size: .73rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-    .story-block p { margin: 0; color: var(--muted); font-size: .91rem; }
-    .story-highlight { color: var(--text); font-weight: 700; }
-    .edu-kicker { color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .edu-timeline, .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .edu-card { padding: 19px 21px; border-left: 4px solid var(--accent); border-radius: 15px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
-    .edu-card:hover, .card:hover, .contact-item:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-hover); }
-    .edu-card.current { background: var(--soft); border-color: var(--accent); }
-    .edu-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .edu-meta { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .82rem; font-weight: 700; }
-    .edu-num { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 800; }
-    .edu-year { padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: .75rem; font-weight: 700; }
-    .edu-card h3, .card h3 { margin: 4px 0; font-size: 1rem; }
-    .edu-card p, .card p { margin: 0; color: var(--muted); font-size: .87rem; }
-    .card { padding: 22px; border-radius: 15px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
-    .card-icon { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 11px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 1.15rem; font-weight: 800; }
-    .playlist-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 14px; padding: 20px; border-radius: 15px; }
-    .playlist-meta h3 { margin: 0 0 3px; font-size: 1.05rem; }
-    .playlist-meta p { margin: 0; color: var(--muted); font-size: .87rem; }
-    .media-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .search-input { flex: 1; min-width: 0; padding: 10px 13px; border: 1px solid var(--border); border-radius: 10px; outline: none; background: var(--surface); color: var(--text); font-size: .88rem; }
-    .search-input:focus { border-color: var(--accent); }
-    .media-count { color: var(--muted); font-size: .8rem; font-weight: 600; white-space: nowrap; }
-    .carousel-wrapper { display: flex; align-items: center; gap: 9px; }
-    .media-carousel { display: flex; flex: 1; gap: 14px; overflow-x: auto; padding: 7px 3px 16px; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-color: var(--accent) transparent; scrollbar-width: thin; }
-    .media-carousel::-webkit-scrollbar { height: 6px; }
-    .media-carousel::-webkit-scrollbar-thumb { border-radius: 99px; background: var(--border); }
-    .media-card { display: flex; flex: 0 0 205px; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); scroll-snap-align: start; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
-    .media-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-hover); }
-    .media-card.hidden { display: none; }
-    .media-cover { position: relative; display: grid; width: 100%; aspect-ratio: 1; place-items: center; overflow: hidden; border-bottom: 1px solid var(--border); background: linear-gradient(145deg, rgba(59, 130, 246, .28), #0f172a); }
-    .media-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .media-cover-fallback { display: none; color: #fff; font-size: 1.8rem; font-weight: 800; }
-    .media-badge { position: absolute; top: 9px; left: 9px; padding: 2px 8px; border: 1px solid rgba(59, 130, 246, .35); border-radius: 99px; background: rgba(4, 6, 11, .78); color: #93c5fd; font-size: .68rem; font-weight: 800; }
-    .media-info { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 10px; padding: 12px 13px 13px; }
-    .media-title { display: -webkit-box; overflow: hidden; font-size: .86rem; font-weight: 700; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-    .media-sub { margin-top: 3px; color: var(--muted); font-size: .76rem; }
-    .media-link { display: inline-flex; justify-content: center; width: 100%; padding: 6px 9px; border: 1px solid rgba(59, 130, 246, .25); border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: .75rem; font-weight: 700; }
-    .media-link:hover { background: var(--accent); color: #fff; }
-    .carousel-btn { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); font-size: 1.05rem; }
-    .mcu-group { margin-bottom: 23px; }
-    .mcu-group:last-child { margin-bottom: 0; }
-    .mcu-group-title { margin: 0 0 12px; font-size: 1.05rem; }
-    .mcu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
-    .mcu-grid .media-card { flex-basis: auto; }
-    .mcu-grid .media-cover { aspect-ratio: 3 / 4; }
-    .mcu-grid .media-cover img { object-position: top center; }
-    .media-pill-btn { font-family: inherit; cursor: pointer; }
-    .greeting-layout { display: grid; grid-template-columns: 1fr 1.25fr; align-items: start; gap: 16px; }
-    .greeting-info-card, .greeting-form-card { padding: 23px; border-radius: 20px; }
-    .greeting-info-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
-    .greeting-info-card p { color: var(--muted); font-size: .88rem; }
-    .privacy-note { padding: 12px 14px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; background: var(--soft); color: var(--muted); font-size: .82rem; }
-    .privacy-note strong { display: block; margin-bottom: 3px; color: var(--text); }
-    .form-group { margin-bottom: 13px; }
-    .form-label { display: block; margin-bottom: 5px; font-size: .82rem; font-weight: 700; }
-    .form-control { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; outline: none; background: var(--soft); color: var(--text); font-size: .88rem; }
-    .form-control:focus { border-color: var(--accent); }
-    textarea.form-control { min-height: 105px; resize: vertical; }
-    .form-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .char-counter { color: var(--muted); font-size: .77rem; }
-    .form-status { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: .82rem; font-weight: 600; }
-    .form-status.success, .form-status.error { display: block; }
-    .form-status.success { border: 1px solid rgba(34, 197, 94, .3); background: rgba(34, 197, 94, .12); color: #4ade80; }
-    .form-status.error { border: 1px solid rgba(239, 68, 68, .3); background: rgba(239, 68, 68, .12); color: #f87171; }
-    .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-    .contact-item { display: flex; flex-direction: column; justify-content: space-between; gap: 13px; padding: 19px; border-radius: 15px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
-    .contact-label { margin-bottom: 3px; color: var(--accent); font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-    .contact-value { font-size: .95rem; font-weight: 700; overflow-wrap: anywhere; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn-sm { padding: 7px 11px; border-radius: 9px; font-size: .78rem; }
-    .contact-wide { grid-column: 1 / -1; }
-    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .top-btn { position: fixed; z-index: 90; bottom: 22px; left: 22px; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
-    .top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-    .toast { position: fixed; z-index: 100; right: 22px; bottom: 22px; padding: 10px 15px; border-radius: 10px; background: var(--text); color: var(--bg); font-size: .82rem; font-weight: 700; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    footer { margin-top: 32px; padding: 24px 0; border-top: 1px solid var(--border); color: var(--muted); text-align: center; font-size: .84rem; }
-    @media (max-width: 1020px) { .nav-links { gap: 9px; font-size: .74rem; } }
+
+    .greeting-info-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .greeting-info-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .privacy-note {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .privacy-note strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .char-counter {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .contact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 1.04rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .contact-wide {
+      grid-column: 1 / -1;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Back to Top */
+    .top-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease;
+      z-index: 90;
+    }
+
+    .top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .top-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 1060px) {
+      .nav-links {
+        gap: 10px;
+        font-size: 0.8rem;
+      }
+    }
+
     @media (max-width: 880px) {
-      .menu-btn { display: inline-flex; }
-      .nav-links { position: absolute; top: 70px; right: 0; left: 0; display: none; align-items: flex-start; flex-direction: column; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--border); background: var(--surface); font-size: .87rem; }
-      .nav-links.open { display: flex; }
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 22px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
     }
+
     @media (max-width: 860px) {
-      .hero-card { grid-template-columns: 1fr; padding: 29px; }
-      .edu-timeline, .grid-2, .contact-grid, .greeting-layout { grid-template-columns: 1fr; }
-      .contact-wide { grid-column: auto; }
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+
+      .story-card,
+      .greeting-info-card,
+      .greeting-form-card {
+        padding: 24px;
+      }
+
+      .grid-4,
+      .edu-grid,
+      .contact-grid,
+      .greeting-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-wide {
+        grid-column: auto;
+      }
     }
-    @media (max-width: 640px) {
-      .carousel-btn { display: none; }
-      .media-card { flex-basis: 180px; }
-      .container { padding-right: 15px; padding-left: 15px; }
-      .hero { padding-top: 28px; }
-      .hero-card { padding: 23px; }
-      .story-card, .greeting-info-card, .greeting-form-card { padding: 19px; }
-      .media-toolbar { align-items: stretch; flex-direction: column; }
-      .media-count { white-space: normal; }
-      .mcu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
+
   <header>
     <div class="container nav-wrap">
-      <a class="brand" href="#">Nizom<span>.</span></a>
+      <a href="#" class="brand">Nizom<span>.</span></a>
+
       <div class="nav-right">
-        <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
-          <a href="#tentang">Tentang</a><a href="#cerita">Cerita</a><a href="#pendidikan">Pendidikan</a>
-          <a href="#hobi">Hobi</a><a href="#musik">Musik</a><a href="#film-mcu">Film Marvel</a>
-          <a href="#ucapan">Kartu Ucapan</a><a href="#kontak">Kontak</a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#tentang">Tentang</a>
+          <a href="#cerita">Cerita</a>
+          <a href="#pendidikan">Pendidikan</a>
+          <a href="#hobi">Hobi</a>
+          <a href="#musik">Musik</a>
+          <a href="#film-mcu">Film Marvel Studio</a>
+          <a href="#ucapan">Kartu Ucapan</a>
+          <a href="#kontak">Kontak</a>
         </nav>
-        <button class="icon-btn" id="themeBtn" type="button">☀ Mode Terang</button>
-        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti Tema">☀ Mode Terang</button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Buka Menu">☰</button>
       </div>
     </div>
   </header>
+
   <main>
     <section class="hero" id="tentang">
       <div class="container">
         <div class="hero-card reveal visible">
           <div class="hero-copy">
-            <span class="status-pill"><span class="status-dot"></span>Kelas 10 RPL 2 • SMK Bina Cipta Palembang</span>
+            <span class="status-pill">
+              <span class="status-dot"></span>
+              Kelas 10 RPL 2 • SMK Bina Cipta Palembang
+            </span>
             <h1>Halo, saya M. Nizom Al Qoib</h1>
-            <p>Saya adalah siswa kelas 10 RPL 2 di SMK Bina Cipta Palembang yang senang mengeksplorasi dunia teknologi, menyusun kode, membuat animasi, menonton film, dan bermain game di waktu luang.</p>
-            <p>Website ini saya kembangkan sebagai ruang perkenalan diri, riwayat pendidikan, catatan musik &amp; film favorit, kartu ucapan, serta pintu kontak.</p>
-            <div class="btn-group"><a href="#film-mcu" class="btn btn-primary">Lihat Film Marvel Studio</a><a href="#musik" class="btn">Lihat Playlist &amp; Lagu</a></div>
+            <p>
+              Saya adalah siswa kelas 10 RPL 2 di SMK Bina Cipta Palembang yang senang mengeksplorasi
+              dunia teknologi, menyusun kode, membuat animasi, menonton film, dan bermain game di waktu luang.
+            </p>
+            <p>
+              Website ini saya kembangkan sebagai ruang perkenalan diri, riwayat pendidikan, catatan
+              musik & film favorit, kartu ucapan privat ke email, serta pintu kontak.
+            </p>
+            <div class="btn-group">
+              <a href="#film-mcu" class="btn btn-primary">Lihat Film Marvel Studio</a>
+              <a href="#musik" class="btn btn-secondary">Lihat Playlist & Lagu</a>
+            </div>
           </div>
+
           <aside class="profile-box">
-            <div class="logo-emblem" aria-label="Logo NQ PD"><span class="logo-main">NQ</span><span class="logo-sub">PD</span></div>
-            <div class="profile-name">M. Nizom Al Qoib</div><div class="profile-sub">Pelajar RPL • Palembang</div>
+            <div class="logo-emblem" aria-label="Logo NQ PD">
+              <span class="logo-main">NQ</span>
+              <span class="logo-sub">PD</span>
+            </div>
+
+            <div class="profile-name">M. Nizom Al Qoib</div>
+            <div class="profile-sub">Pelajar RPL • Palembang</div>
             <ul class="info-list">
-              <li><span>Nama</span><span>M. Nizom Al Qoib</span></li><li><span>Kelas</span><span>10 RPL 2</span></li>
-              <li><span>Sekolah</span><span>SMK Bina Cipta Palembang</span></li><li><span>Minat</span><span>Ngoding, Animasi, Film &amp; Game</span></li>
+              <li>
+                <span>Nama</span>
+                <span>M. Nizom Al Qoib</span>
+              </li>
+              <li>
+                <span>Kelas</span>
+                <span>10 RPL 2</span>
+              </li>
+              <li>
+                <span>Sekolah</span>
+                <span>SMK Bina Cipta Palembang</span>
+              </li>
+              <li>
+                <span>Minat</span>
+                <span>Ngoding, Animasi, Film & Game</span>
+              </li>
             </ul>
           </aside>
         </div>
       </div>
     </section>
+
     <section id="cerita">
       <div class="container">
-        <div class="section-header reveal"><h2 class="section-title">Cerita &amp; Deskripsi Pribadi</h2><p class="section-desc">Gambaran singkat mengenai keseharian, proses belajar, dan hal-hal yang menumbuhkan minat saya.</p></div>
+        <div class="section-header reveal">
+          <h2 class="section-title">Cerita &amp; Deskripsi Pribadi</h2>
+          <p class="section-desc">
+            Gambaran singkat mengenai keseharian, proses belajar, dan hal-hal yang menumbuhkan minat saya.
+          </p>
+        </div>
+
         <article class="story-card reveal">
-          <div class="story-block"><span class="story-label">Belajar &amp; Teknologi</span><p>Sebagai siswa <span class="story-highlight">10 RPL 2 di SMK Bina Cipta Palembang</span>, saya sedang membangun fondasi di bidang Rekayasa Perangkat Lunak. Belajar teknologi melatih cara berpikir runtut, memecahkan masalah saat menemukan <em>error</em>, serta mengubah ide sederhana menjadi karya yang bermanfaat.</p></div>
-          <div class="story-block"><span class="story-label">Kreativitas &amp; Waktu Luang</span><p>Di luar jam pelajaran, saya senang bereksperimen dengan gerakan animasi, menonton film, dan bermain game. Ketiganya membantu saya memahami bagaimana visual, alur cerita, dan interaksi berpadu sehingga sebuah karya terasa lebih hidup.</p></div>
-          <div class="story-block"><span class="story-label">Suasana &amp; Musik</span><p>Musik menjadi teman setia saat saya bersantai maupun ketika perlu fokus menyelesaikan tugas. Daftar putar saya memadukan pop Indonesia, balada, nuansa retro atau nostalgia, hingga lagu barat dan rilisan modern.</p></div>
+          <div class="story-block">
+            <span class="story-label">Belajar &amp; Teknologi</span>
+            <p>
+              Sebagai siswa <span class="story-highlight">10 RPL 2 di SMK Bina Cipta Palembang</span>, saya
+              sedang membangun fondasi di bidang Rekayasa Perangkat Lunak. Bagi saya, belajar teknologi bukan
+              sekadar menghafal baris kode, melainkan melatih cara berpikir runtut, memecahkan masalah saat
+              menemukan <em>error</em>, serta mengubah ide sederhana menjadi karya yang bermanfaat dan dapat
+              digunakan banyak orang.
+            </p>
+          </div>
+
+          <div class="story-block">
+            <span class="story-label">Kreativitas &amp; Waktu Luang</span>
+            <p>
+              Di luar jam pelajaran, saya senang bereksperimen dengan gerakan animasi, menonton film, dan
+              bermain game untuk menyegarkan pikiran. Ketiganya membantu saya memahami bagaimana visual,
+              alur cerita, dan interaksi saling berpadu sehingga sebuah karya terasa lebih hidup.
+            </p>
+          </div>
+
+          <div class="story-block">
+            <span class="story-label">Suasana &amp; Musik</span>
+            <p>
+              Musik menjadi teman setia saat saya bersantai maupun ketika perlu fokus menyelesaikan tugas.
+              Daftar putar saya memadukan pop Indonesia, balada yang penuh emosi, nuansa retro atau
+              nostalgia, hingga lagu barat dan rilisan modern yang selaras dengan berbagai suasana hati.
+            </p>
+          </div>
         </article>
       </div>
     </section>
+
     <section id="pendidikan">
       <div class="container">
-        <div class="section-header reveal"><span class="edu-kicker">Perjalanan Belajar</span><h2 class="section-title">Riwayat Pendidikan</h2><p class="section-desc">Jenjang pendidikan yang pernah saya tempuh hingga saat ini.</p></div>
-        <div class="edu-timeline reveal">
-          <article class="edu-card"><div class="edu-top"><div class="edu-meta"><span class="edu-num">01</span><span>Taman Kanak-Kanak</span></div><span class="edu-year">2016–2017</span></div><h3>TK Qobilla</h3><p>Langkah awal mengenal belajar, kreativitas, dan pertemanan.</p></article>
-          <article class="edu-card"><div class="edu-top"><div class="edu-meta"><span class="edu-num">02</span><span>Sekolah Dasar</span></div><span class="edu-year">2017–2023</span></div><h3>SD Muhammadiyah 09 Palembang</h3><p>Masa membangun dasar pengetahuan akademik dan kebiasaan belajar.</p></article>
-          <article class="edu-card"><div class="edu-top"><div class="edu-meta"><span class="edu-num">03</span><span>Sekolah Menengah Pertama</span></div><span class="edu-year">2023–2026</span></div><h3>SMP Negeri 08 Palembang</h3><p>Tahap berkembangnya rasa ingin tahu, kemandirian, dan minat digital.</p></article>
-          <article class="edu-card current"><div class="edu-top"><div class="edu-meta"><span class="edu-num">04</span><span>SMK • 10 RPL 2</span></div><span class="edu-year">2026–2029</span></div><h3>SMK Bina Cipta Palembang</h3><p>Menjalani pendidikan untuk mendalami Rekayasa Perangkat Lunak.</p></article>
+        <div class="section-header reveal">
+          <h2 class="section-title">Riwayat Pendidikan</h2>
+          <p class="section-desc">
+            Jenjang pendidikan yang telah dan sedang saya tempuh hingga saat ini.
+          </p>
+        </div>
+
+        <div class="edu-grid">
+          <article class="edu-card reveal">
+            <div class="edu-step">01</div>
+            <div style="flex: 1;">
+              <div class="edu-meta-row">
+                <span class="edu-level">Taman Kanak-Kanak</span>
+                <span class="edu-tag">Awal</span>
+              </div>
+              <h3 class="edu-name">TK Qobilla</h3>
+              <p class="edu-detail">Langkah awal mengenal belajar, kreativitas, dan pertemanan.</p>
+            </div>
+          </article>
+
+          <article class="edu-card reveal">
+            <div class="edu-step">02</div>
+            <div style="flex: 1;">
+              <div class="edu-meta-row">
+                <span class="edu-level">Sekolah Dasar</span>
+                <span class="edu-tag">Palembang</span>
+              </div>
+              <h3 class="edu-name">SD Muhammadiyah 09 Palembang</h3>
+              <p class="edu-detail">Masa membangun dasar pengetahuan akademik dan kebiasaan belajar di Palembang.</p>
+            </div>
+          </article>
+
+          <article class="edu-card reveal">
+            <div class="edu-step">03</div>
+            <div style="flex: 1;">
+              <div class="edu-meta-row">
+                <span class="edu-level">Sekolah Menengah Pertama</span>
+                <span class="edu-tag">Palembang</span>
+              </div>
+              <h3 class="edu-name">SMP Negeri 08 Palembang</h3>
+              <p class="edu-detail">Tahap berkembangnya rasa ingin tahu, kemandirian, dan minat digital di Palembang.</p>
+            </div>
+          </article>
+
+          <article class="edu-card reveal">
+            <div class="edu-step">04</div>
+            <div style="flex: 1;">
+              <div class="edu-meta-row">
+                <span class="edu-level">SMK • 10 RPL 2</span>
+                <span class="edu-tag">Aktif</span>
+              </div>
+              <h3 class="edu-name">SMK Bina Cipta Palembang</h3>
+              <p class="edu-detail">Menjalani pendidikan di kelas 10 RPL 2 untuk mendalami Rekayasa Perangkat Lunak.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
+
     <section id="hobi">
       <div class="container">
-        <div class="section-header reveal"><h2 class="section-title">Hobi &amp; Kegiatan</h2><p class="section-desc">Beberapa kegiatan yang sering saya lakukan di waktu luang untuk mengasah kreativitas dan menjaga semangat belajar.</p></div>
-        <div class="grid-2">
-          <article class="card reveal"><div class="card-icon">&lt;/&gt;</div><h3>Ngoding</h3><p>Berlatih menyusun kode, memahami logika program, dan membuat tampilan halaman web sambil terus belajar dari proyek-proyek kecil.</p></article>
-          <article class="card reveal"><div class="card-icon">✦</div><h3>Membuat Animasi</h3><p>Mencoba membuat gerakan, transisi, dan elemen visual agar ide atau cerita terlihat lebih hidup dan menarik.</p></article>
-          <article class="card reveal"><div class="card-icon">▶</div><h3>Menonton Film</h3><p>Menikmati alur cerita, sinematografi, dan semesta film favorit di waktu santai maupun akhir pekan.</p></article>
-          <article class="card reveal"><div class="card-icon">◈</div><h3>Bermain Game &amp; Lainnya</h3><p>Bermain game untuk mengisi waktu santai, melatih ketangkasan, serta mencoba beragam hobi kreatif lain.</p></article>
+        <div class="section-header reveal">
+          <h2 class="section-title">Hobi & Kegiatan</h2>
+          <p class="section-desc">
+            Beberapa kegiatan yang sering saya lakukan di waktu luang untuk mengasah kreativitas dan
+            menjaga semangat belajar.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card reveal">
+            <div class="card-icon">&lt;/&gt;</div>
+            <h3>Ngoding</h3>
+            <p>
+              Berlatih menyusun kode, memahami logika program, dan membuat tampilan halaman web sederhana
+              sambil terus belajar dari proyek-proyek kecil.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">✦</div>
+            <h3>Membuat Animasi</h3>
+            <p>
+              Mencoba membuat gerakan, transisi, dan elemen visual agar ide atau cerita terlihat lebih hidup
+              dan menarik untuk ditonton.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">▶</div>
+            <h3>Menonton Film</h3>
+            <p>
+              Menikmati alur cerita, sinematografi, dan semesta film favorit di waktu santai maupun akhir pekan.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">◈</div>
+            <h3>Bermain Game & Lainnya</h3>
+            <p>
+              Bermain game untuk mengisi waktu santai, melatih ketangkasan, serta mencoba beragam hobi
+              kreatif lain di luar kegiatan sekolah.
+            </p>
+          </article>
         </div>
       </div>
     </section>
+
     <section id="musik">
       <div class="container">
-        <div class="section-header reveal"><h2 class="section-title">Musik &amp; Playlist Favorit</h2><p class="section-desc">Geser kartu ke samping untuk menjelajahi lagu favorit beserta penyanyinya, atau buka playlist Spotify saya.</p></div>
-        <div class="playlist-banner reveal"><div class="playlist-meta"><h3>Playlist Spotify Pribadi</h3><p>Buka langsung daftar putar di Spotify untuk mendengarkan lagu-lagu pilihan saya.</p></div><div class="btn-group"><a href="https://open.spotify.com/playlist/12PnjabBRboYf5deCD7Y4X" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Playlist Spotify</a><button class="btn" type="button" data-copy="https://open.spotify.com/playlist/12PnjabBRboYf5deCD7Y4X">Salin Link</button></div></div>
-        <div class="media-toolbar reveal"><input id="songSearch" class="search-input" type="search" placeholder="Cari judul lagu atau penyanyi..." aria-label="Cari lagu"><span class="media-count" id="songCount">Menampilkan 19 dari 19 lagu</span></div>
-        <div class="carousel-wrapper reveal"><button class="carousel-btn" id="slideSongLeft" type="button" aria-label="Geser lagu ke kiri">←</button><div class="media-carousel" id="songGrid">
-          <article class="media-card" data-search="am i bothering you reality club"><div class="media-cover"><span class="media-badge">01</span><img src="https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a7/0c/03/a70c0335-d4ee-2bca-a724-d605508a4457/23UMGIM51089.rgb.jpg/600x600bb.webp" alt="Am I Bothering You? - Reality Club" loading="lazy"><span class="media-cover-fallback">RC</span></div><div class="media-info"><div><div class="media-title">Am I Bothering You?</div><div class="media-sub">Reality Club</div></div><a class="media-link" href="https://open.spotify.com/track/4XEJR0jb29elGda86cL0IK" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="magnolia magnolia celebration"><div class="media-cover"><span class="media-badge">02</span><img src="https://i.scdn.co/image/ab67616d0000b273a1747c65e8a8dffde09ab201" alt="Magnolia - Magnolia Celebration" loading="lazy"><span class="media-cover-fallback">MC</span></div><div class="media-info"><div><div class="media-title">Magnolia</div><div class="media-sub">Magnolia Celebration</div></div><a class="media-link" href="https://open.spotify.com/track/3JkDuxcnIzBUngCk6peKZi" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="tahta hatiku pendampingmu fajar noor"><div class="media-cover"><span class="media-badge">03</span><img src="https://images.genius.com/204431509a2dbf1caaed16c6f97b8bc9.1000x1000x1.png" alt="Tahta Hatiku - Fajar Noor" loading="lazy"><span class="media-cover-fallback">FN</span></div><div class="media-info"><div><div class="media-title">Tahta Hatiku #Pendampingmu</div><div class="media-sub">Fajar Noor</div></div><a class="media-link" href="https://open.spotify.com/track/4m1rVxDrvVEsQlN7qw8WV2" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="dekat di hati ran"><div class="media-cover"><span class="media-badge">04</span><img src="https://i.scdn.co/image/ab67616d0000b27363c18c58392610c8303246e6" alt="Dekat di Hati - RAN" loading="lazy"><span class="media-cover-fallback">RAN</span></div><div class="media-info"><div><div class="media-title">Dekat di Hati</div><div class="media-sub">RAN</div></div><a class="media-link" href="https://open.spotify.com/track/0owU9W5gPsJEcwAmMjzomy" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="titik nadir kahitna monita tahalea"><div class="media-cover"><span class="media-badge">05</span><img src="https://musica.id/wordpress/wp-content/uploads/2026/01/Cover-ArtworkTitik-Nadir-Kahitna-ft-Monita-Tahalea-1-Large.jpeg" alt="Titik Nadir - Kahitna feat. Monita Tahalea" loading="lazy"><span class="media-cover-fallback">KH</span></div><div class="media-info"><div><div class="media-title">Titik Nadir</div><div class="media-sub">Kahitna feat. Monita Tahalea</div></div><a class="media-link" href="https://open.spotify.com/track/52m690jqpxP1tHHkRNdl5p" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="mantan terindah kahitna"><div class="media-cover"><span class="media-badge">06</span><img src="https://i.scdn.co/image/ab67616d0000b273c657a717d8957efe80692cb5" alt="Mantan Terindah - Kahitna" loading="lazy"><span class="media-cover-fallback">KH</span></div><div class="media-info"><div><div class="media-title">Mantan Terindah</div><div class="media-sub">Kahitna</div></div><a class="media-link" href="https://open.spotify.com/track/5cCZ0z71pleBJTPLrHCfNx" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="mr perfectly fine taylor swift"><div class="media-cover"><span class="media-badge">07</span><img src="https://i.scdn.co/image/ab67616d0000b27345731927c3396bb4c0276543" alt="Mr. Perfectly Fine - Taylor Swift" loading="lazy"><span class="media-cover-fallback">TS</span></div><div class="media-info"><div><div class="media-title">Mr. Perfectly Fine</div><div class="media-sub">Taylor Swift</div></div><a class="media-link" href="https://open.spotify.com/track/7l2tmgUhV7Y2aJHjiszifg" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="payphone maroon 5"><div class="media-cover"><span class="media-badge">08</span><img src="https://i.scdn.co/image/ab67616d0000b273e4911247a197be8e377c321a" alt="Payphone - Maroon 5" loading="lazy"><span class="media-cover-fallback">M5</span></div><div class="media-info"><div><div class="media-title">Payphone</div><div class="media-sub">Maroon 5</div></div><a class="media-link" href="https://open.spotify.com/track/1Yg5ZRctvs3yj5EDUJVsVh" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="soulmate kahitna"><div class="media-cover"><span class="media-badge">09</span><img src="https://i.scdn.co/image/ab67616d0000b2738d1fbd72d38a1008018d6c09" alt="Soulmate - Kahitna" loading="lazy"><span class="media-cover-fallback">KH</span></div><div class="media-info"><div><div class="media-title">Soulmate</div><div class="media-sub">Kahitna</div></div><a class="media-link" href="https://open.spotify.com/track/1rwGbGLDE0AkaH1UgUbufL" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="the man who can't be moved the script"><div class="media-cover"><span class="media-badge">10</span><img src="https://i.scdn.co/image/ab67616d0000b273f33a9f529c12f79b116eb218" alt="The Man Who Can't Be Moved - The Script" loading="lazy"><span class="media-cover-fallback">SC</span></div><div class="media-info"><div><div class="media-title">The Man Who Can't Be Moved</div><div class="media-sub">The Script</div></div><a class="media-link" href="https://open.spotify.com/track/3nqqDo8CcCLke3ZoTgiOKf" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="apalah arti menunggu raisa"><div class="media-cover"><span class="media-badge">11</span><img src="https://i.scdn.co/image/ab67616d0000b273b3c45d431f9a3f057b511b25" alt="Apalah Arti Menunggu - Raisa" loading="lazy"><span class="media-cover-fallback">RS</span></div><div class="media-info"><div><div class="media-title">Apalah (Arti Menunggu)</div><div class="media-sub">Raisa</div></div><a class="media-link" href="https://open.spotify.com/track/6iBuCdHWsIJ3qCDs50w2lS" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="pelangi hivi"><div class="media-cover"><span class="media-badge">12</span><img src="https://images.genius.com/af8011000e208a9c97ce589084fa4b26.1000x1000x1.png" alt="Pelangi - HIVI!" loading="lazy"><span class="media-cover-fallback">HV</span></div><div class="media-info"><div><div class="media-title">Pelangi</div><div class="media-sub">HIVI!</div></div><a class="media-link" href="https://open.spotify.com/track/3ZwqWrRpylU9nfy99qwKdR" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="firasat marcell"><div class="media-cover"><span class="media-badge">13</span><img src="https://i.scdn.co/image/ab67616d0000b273df28df674016bb665fec81ef" alt="Firasat - Marcell" loading="lazy"><span class="media-cover-fallback">MS</span></div><div class="media-info"><div><div class="media-title">Firasat</div><div class="media-sub">Marcell</div></div><a class="media-link" href="https://open.spotify.com/track/3cHjFfvxo7ZIz9Px32V9aA" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="stupid song olivia rodrigo"><div class="media-cover"><span class="media-badge">14</span><img src="https://i.scdn.co/image/ab67616d0000b2738f28ce4c1d4fcc0bda32b452" alt="Stupid Song - Olivia Rodrigo" loading="lazy"><span class="media-cover-fallback">OR</span></div><div class="media-info"><div><div class="media-title">Stupid Song</div><div class="media-sub">Olivia Rodrigo</div></div><a class="media-link" href="https://open.spotify.com/track/4LfCY65LvojKjWEnU7fNN4" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="somebody's pleasure extended version aziz hedra"><div class="media-cover"><span class="media-badge">15</span><img src="https://i.scdn.co/image/ab67616d0000b273f5faa0210ef1e0aa62a351d4" alt="Somebody's Pleasure Extended - Aziz Hedra" loading="lazy"><span class="media-cover-fallback">AH</span></div><div class="media-info"><div><div class="media-title">Somebody's Pleasure (Extended Version)</div><div class="media-sub">Aziz Hedra</div></div><a class="media-link" href="https://open.spotify.com/track/4y5HTa0xfMGORsMhy26n3X" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="somebody's pleasure aziz hedra"><div class="media-cover"><span class="media-badge">16</span><img src="https://i.scdn.co/image/ab67616d0000b273ce3c658e212e70529ba47676" alt="Somebody's Pleasure - Aziz Hedra" loading="lazy"><span class="media-cover-fallback">AH</span></div><div class="media-info"><div><div class="media-title">Somebody's Pleasure</div><div class="media-sub">Aziz Hedra</div></div><a class="media-link" href="https://open.spotify.com/track/0hJnGB29A4dkZ9zND9jUTj" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="lihat kebunku taman bunga aku jeje"><div class="media-cover"><span class="media-badge">17</span><img src="https://i.scdn.co/image/ab67616d0000b27323a15d3a2c0fc3d9bb6c5911" alt="Lihat Kebunku - Aku Jeje" loading="lazy"><span class="media-cover-fallback">AJ</span></div><div class="media-info"><div><div class="media-title">Lihat Kebunku (Taman Bunga)</div><div class="media-sub">Aku Jeje</div></div><a class="media-link" href="https://open.spotify.com/track/5dvIK269hL3eZXQMG4Vc2C" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="melukis senja budi doremi"><div class="media-cover"><span class="media-badge">18</span><img src="https://i.scdn.co/image/ab67616d0000b27337f883f98514a0852046e2f0" alt="Melukis Senja - Budi Doremi" loading="lazy"><span class="media-cover-fallback">BD</span></div><div class="media-info"><div><div class="media-title">Melukis Senja</div><div class="media-sub">Budi Doremi</div></div><a class="media-link" href="https://open.spotify.com/track/0ZEYRVISCaqz5yamWZWzaA" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-          <article class="media-card" data-search="multo cup of joe"><div class="media-cover"><span class="media-badge">19</span><img src="https://i.scdn.co/image/ab67616d0000b273394048503e3be0e65e962638" alt="Multo - Cup of Joe" loading="lazy"><span class="media-cover-fallback">CJ</span></div><div class="media-info"><div><div class="media-title">Multo</div><div class="media-sub">Cup of Joe</div></div><a class="media-link" href="https://open.spotify.com/track/4cBm8rv2B5BJWU2pDaHVbF" target="_blank" rel="noopener noreferrer">Buka di Spotify</a></div></article>
-        </div><button class="carousel-btn" id="slideSongRight" type="button" aria-label="Geser lagu ke kanan">→</button></div>
+        <div class="section-header reveal">
+          <h2 class="section-title">Musik & Playlist Favorit</h2>
+          <p class="section-desc">
+            Geser kartu ke samping untuk menjelajahi lagu favorit beserta penyanyinya, atau buka playlist Spotify saya.
+          </p>
+        </div>
+
+        <div class="playlist-banner reveal">
+          <div class="playlist-meta">
+            <h3>Playlist Spotify Pribadi</h3>
+            <p>Buka langsung daftar putar di Spotify untuk mendengarkan lagu-lagu pilihan saya.</p>
+          </div>
+          <div class="btn-group">
+            <a
+              href="https://open.spotify.com/playlist/12PnjabBRboYf5deCD7Y4X?si=e7bcb55a98d1461a&pt=86a1ade6a4eae9a5b8d8de74134a54e9"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Buka Playlist Spotify
+            </a>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="copyText('https://open.spotify.com/playlist/12PnjabBRboYf5deCD7Y4X?si=e7bcb55a98d1461a&pt=86a1ade6a4eae9a5b8d8de74134a54e9', 'Link playlist Spotify disalin')"
+            >
+              Salin Link
+            </button>
+          </div>
+        </div>
+
+        <div class="media-toolbar reveal">
+          <input
+            type="text"
+            id="songSearch"
+            class="search-input"
+            placeholder="Cari judul lagu atau penyanyi..."
+            aria-label="Cari judul lagu atau penyanyi"
+          />
+          <span class="media-count" id="songCount">Menampilkan 19 dari 19 lagu</span>
+        </div>
+
+        <div class="carousel-wrapper reveal">
+          <button type="button" class="carousel-btn" id="slideSongLeft" aria-label="Geser lagu ke kiri">←</button>
+
+          <div class="media-carousel" id="songGrid">
+            <div class="media-card" data-search="am i bothering you reality club">
+              <div class="media-cover">
+                <span class="media-badge">01</span>
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a7/0c/03/a70c0335-d4ee-2bca-a724-d605508a4457/23UMGIM51089.rgb.jpg/600x600bb.webp" alt="Am I Bothering You? - Reality Club" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">RC</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Am I Bothering You?</div>
+                  <div class="media-sub">Reality Club</div>
+                </div>
+                <a href="https://open.spotify.com/track/4XEJR0jb29elGda86cL0IK?si=2b5174cdf7854754" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="magnolia magnolia celebration">
+              <div class="media-cover">
+                <span class="media-badge">02</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b273a1747c65e8a8dffde09ab201" alt="Magnolia - Magnolia Celebration" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">MC</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Magnolia</div>
+                  <div class="media-sub">Magnolia Celebration</div>
+                </div>
+                <a href="https://open.spotify.com/track/3JkDuxcnIzBUngCk6peKZi?si=6ee4a2c715724142" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="tahta hatiku pendampingmu fajar noor">
+              <div class="media-cover">
+                <span class="media-badge">03</span>
+                <img src="https://images.genius.com/204431509a2dbf1caaed16c6f97b8bc9.1000x1000x1.png" alt="Tahta Hatiku #Pendampingmu - Fajar Noor" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">FN</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Tahta Hatiku #Pendampingmu</div>
+                  <div class="media-sub">Fajar Noor</div>
+                </div>
+                <a href="https://open.spotify.com/track/4m1rVxDrvVEsQlN7qw8WV2?si=8552d56c1caf4a8b" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="dekat di hati ran">
+              <div class="media-cover">
+                <span class="media-badge">04</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b27363c18c58392610c8303246e6" alt="Dekat di Hati - RAN" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">RAN</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Dekat di Hati</div>
+                  <div class="media-sub">RAN</div>
+                </div>
+                <a href="https://open.spotify.com/track/0owU9W5gPsJEcwAmMjzomy?si=e3be3e3bd3c2459d" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="titik nadir kahitna monita tahalea">
+              <div class="media-cover">
+                <span class="media-badge">05</span>
+                <img src="https://musica.id/wordpress/wp-content/uploads/2026/01/Cover-ArtworkTitik-Nadir-Kahitna-ft-Monita-Tahalea-1-Large.jpeg" alt="Titik Nadir - Kahitna feat. Monita Tahalea" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">KH</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Titik Nadir</div>
+                  <div class="media-sub">Kahitna feat. Monita Tahalea</div>
+                </div>
+                <a href="https://open.spotify.com/track/52m690jqpxP1tHHkRNdl5p?si=3b89a8627d88412b" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="mantan terindah kahitna">
+              <div class="media-cover">
+                <span class="media-badge">06</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b273c657a717d8957efe80692cb5" alt="Mantan Terindah - Kahitna" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">KH</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Mantan Terindah</div>
+                  <div class="media-sub">Kahitna</div>
+                </div>
+                <a href="https://open.spotify.com/track/5cCZ0z71pleBJTPLrHCfNx?si=7dd95a32cee54724" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="mr. perfectly fine taylor swift">
+              <div class="media-cover">
+                <span class="media-badge">07</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b27345731927c3396bb4c0276543" alt="Mr. Perfectly Fine - Taylor Swift" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">TS</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Mr. Perfectly Fine</div>
+                  <div class="media-sub">Taylor Swift</div>
+                </div>
+                <a href="https://open.spotify.com/track/7l2tmgUhV7Y2aJHjiszifg?si=07cb499070bb4c0c" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="payphone maroon 5">
+              <div class="media-cover">
+                <span class="media-badge">08</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b273e4911247a197be8e377c321a" alt="Payphone - Maroon 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">M5</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Payphone</div>
+                  <div class="media-sub">Maroon 5</div>
+                </div>
+                <a href="https://open.spotify.com/track/1Yg5ZRctvs3yj5EDUJVsVh?si=4dee276444e14250" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="soulmate kahitna">
+              <div class="media-cover">
+                <span class="media-badge">09</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b2738d1fbd72d38a1008018d6c09" alt="Soulmate - Kahitna" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">KH</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Soulmate</div>
+                  <div class="media-sub">Kahitna</div>
+                </div>
+                <a href="https://open.spotify.com/track/1rwGbGLDE0AkaH1UgUbufL?si=4fa5060af04647ba" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="the man who can't be moved the script">
+              <div class="media-cover">
+                <span class="media-badge">10</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b273f33a9f529c12f79b116eb218" alt="The Man Who Can't Be Moved - The Script" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">SC</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">The Man Who Can't Be Moved</div>
+                  <div class="media-sub">The Script</div>
+                </div>
+                <a href="https://open.spotify.com/track/3nqqDo8CcCLke3ZoTgiOKf?si=378c009b6fc54c9f" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="apalah arti menunggu raisa">
+              <div class="media-cover">
+                <span class="media-badge">11</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b273b3c45d431f9a3f057b511b25" alt="Apalah (Arti Menunggu) - Raisa" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">RS</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Apalah (Arti Menunggu)</div>
+                  <div class="media-sub">Raisa</div>
+                </div>
+                <a href="https://open.spotify.com/track/6iBuCdHWsIJ3qCDs50w2lS?si=a26a044751b34b39" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="pelangi hivi">
+              <div class="media-cover">
+                <span class="media-badge">12</span>
+                <img src="https://images.genius.com/af8011000e208a9c97ce589084fa4b26.1000x1000x1.png" alt="Pelangi - HIVI!" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">HV</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Pelangi</div>
+                  <div class="media-sub">HIVI!</div>
+                </div>
+                <a href="https://open.spotify.com/track/3ZwqWrRpylU9nfy99qwKdR?si=08b839ecc16c4c70" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="firasat marcell mirarcell">
+              <div class="media-cover">
+                <span class="media-badge">13</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b273df28df674016bb665fec81ef" alt="Firasat - Marcell" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">MS</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Firasat</div>
+                  <div class="media-sub">Marcell</div>
+                </div>
+                <a href="https://open.spotify.com/track/3cHjFfvxo7ZIz9Px32V9aA?si=d79ac22096c94ef2" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="stupid song olivia rodrigo">
+              <div class="media-cover">
+                <span class="media-badge">14</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b2738f28ce4c1d4fcc0bda32b452" alt="Stupid Song - Olivia Rodrigo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">OR</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Stupid Song</div>
+                  <div class="media-sub">Olivia Rodrigo</div>
+                </div>
+                <a href="https://open.spotify.com/track/4LfCY65LvojKjWEnU7fNN4?si=69f488e8b6fa4da9" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="somebody's pleasure extended version aziz hedra">
+              <div class="media-cover">
+                <span class="media-badge">15</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b273f5faa0210ef1e0aa62a351d4" alt="Somebody's Pleasure (Extended Version) - Aziz Hedra" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">AH</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Somebody's Pleasure (Extended Version)</div>
+                  <div class="media-sub">Aziz Hedra</div>
+                </div>
+                <a href="https://open.spotify.com/track/4y5HTa0xfMGORsMhy26n3X?si=11d2ff26a02343af" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="somebody's pleasure aziz hedra">
+              <div class="media-cover">
+                <span class="media-badge">16</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b273ce3c658e212e70529ba47676" alt="Somebody's Pleasure - Aziz Hedra" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">AH</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Somebody's Pleasure</div>
+                  <div class="media-sub">Aziz Hedra</div>
+                </div>
+                <a href="https://open.spotify.com/track/0hJnGB29A4dkZ9zND9jUTj?si=1be6be6b8f1849d1" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="lihat kebunku taman bunga aku jeje">
+              <div class="media-cover">
+                <span class="media-badge">17</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b27323a15d3a2c0fc3d9bb6c5911" alt="Lihat Kebunku (Taman Bunga) - Aku Jeje" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">AJ</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Lihat Kebunku (Taman Bunga)</div>
+                  <div class="media-sub">Aku Jeje</div>
+                </div>
+                <a href="https://open.spotify.com/track/5dvIK269hL3eZXQMG4Vc2C?si=6450dd7bc2f141cc" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="melukis senja budi doremi">
+              <div class="media-cover">
+                <span class="media-badge">18</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b27337f883f98514a0852046e2f0" alt="Melukis Senja - Budi Doremi" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">BD</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Melukis Senja</div>
+                  <div class="media-sub">Budi Doremi</div>
+                </div>
+                <a href="https://open.spotify.com/track/0ZEYRVISCaqz5yamWZWzaA?si=e83eea8a9c9146d7" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+
+            <div class="media-card" data-search="multo cup of joe">
+              <div class="media-cover">
+                <span class="media-badge">19</span>
+                <img src="https://i.scdn.co/image/ab67616d0000b273394048503e3be0e65e962638" alt="Multo - Cup of Joe" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <span class="media-cover-fallback" style="display:none;">CJ</span>
+              </div>
+              <div class="media-info">
+                <div>
+                  <div class="media-title">Multo</div>
+                  <div class="media-sub">Cup of Joe</div>
+                </div>
+                <a href="https://open.spotify.com/track/4cBm8rv2B5BJWU2pDaHVbF?si=924d7ccc87d549f3" target="_blank" rel="noopener noreferrer" class="media-link">Buka di Spotify</a>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="carousel-btn" id="slideSongRight" aria-label="Geser lagu ke kanan">→</button>
+        </div>
       </div>
     </section>
+
     <section id="film-mcu">
       <div class="container">
-        <div class="section-header reveal"><h2 class="section-title">Film Favorit Marvel Studio</h2><p class="section-desc">MCU (Marvel Cinematic Universe) &amp; semesta terkait — daftar film, serial/show, dan karakter favorit saya.</p></div>
-        <div class="mcu-group reveal"><h3 class="mcu-group-title">Film Favorit</h3><div class="mcu-grid">
-          <article class="media-card"><div class="media-cover"><span class="media-badge">Film 01</span><img src="https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_.jpg" alt="Avengers: Endgame" loading="lazy"><span class="media-cover-fallback">AE</span></div><div class="media-info"><div><div class="media-title">Avengers: Endgame</div><div class="media-sub">Rilis: 2019</div></div><button class="media-link media-pill-btn" data-copy="Avengers: Endgame (2019)">Film MCU • 2019</button></div></article>
-          <article class="media-card"><div class="media-cover"><span class="media-badge">Film 02</span><img src="https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/img_2740_0.jpeg" alt="Doctor Strange in the Multiverse of Madness" loading="lazy"><span class="media-cover-fallback">DS2</span></div><div class="media-info"><div><div class="media-title">Doctor Strange in the Multiverse of Madness</div><div class="media-sub">Rilis: 2022</div></div><button class="media-link media-pill-btn" data-copy="Doctor Strange in the Multiverse of Madness (2022)">Film MCU • 2022</button></div></article>
-          <article class="media-card"><div class="media-cover"><span class="media-badge">Film 03</span><img src="https://cdn0-production-images-kly.akamaized.net/ORO5BMauxeVgQwK2gm4tM-5PmQg=/1200x1600/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/3626225/original/083910500_1636362148-FDo0mohVQAAP5Td.jpg" alt="Spider-Man: No Way Home" loading="lazy"><span class="media-cover-fallback">NWH</span></div><div class="media-info"><div><div class="media-title">Spider-Man: No Way Home</div><div class="media-sub">Rilis: 2021</div></div><button class="media-link media-pill-btn" data-copy="Spider-Man: No Way Home (2021)">Film MCU • 2021</button></div></article>
-          <article class="media-card"><div class="media-cover"><span class="media-badge">Film 04</span><img src="https://m.media-amazon.com/images/M/MV5BZTk5ODY0MmQtMzA3Ni00NGY1LThiYzItZThiNjFiNDM4MTM3XkEyXkFqcGc@._V1_QL75_UX380_CR0%2C0%2C380%2C562_.jpg" alt="Deadpool & Wolverine" loading="lazy"><span class="media-cover-fallback">D&amp;W</span></div><div class="media-info"><div><div class="media-title">Deadpool &amp; Wolverine</div><div class="media-sub">Rilis: 2024</div></div><button class="media-link media-pill-btn" data-copy="Deadpool & Wolverine (2024)">Film MCU • 2024</button></div></article>
-          <article class="media-card"><div class="media-cover"><span class="media-badge">Film 05</span><img src="https://media.themoviedb.org/t/p/w500/tYfijzolzgoMOtegh1Y7j2Enorg.jpg" alt="X-Men: Days of Future Past" loading="lazy"><span class="media-cover-fallback">DOFP</span></div><div class="media-info"><div><div class="media-title">X-Men: Days of Future Past</div><div class="media-sub">Rilis: 2014</div></div><button class="media-link media-pill-btn" data-copy="X-Men: Days of Future Past (2014)">Film X-Men • 2014</button></div></article>
-        </div></div>
-        <div class="mcu-group reveal"><h3 class="mcu-group-title">Show / Serial Favorit</h3><div class="mcu-grid">
-          <article class="media-card"><div class="media-cover"><span class="media-badge">Show 01</span><img src="https://cdn.marvel.com/content/2x/hawkeye_lob_crd_04.jpg" alt="Hawkeye" loading="lazy"><span class="media-cover-fallback">HK</span></div><div class="media-info"><div><div class="media-title">Hawkeye</div><div class="media-sub">Rilis: 2021</div></div><button class="media-link media-pill-btn" data-copy="Hawkeye (2021)">Show MCU • 2021</button></div></article>
-          <article class="media-card"><div class="media-cover"><span class="media-badge">Show 02</span><img src="https://m.media-amazon.com/images/M/MV5BYzA2YjM2ZWQtYTZhMS00OTI3LTlhYzQtZjBiZWZkMDdlNjA5XkEyXkFqcGc@._V1_QL75_UX380_CR0%2C0%2C380%2C562_.jpg" alt="Loki" loading="lazy"><span class="media-cover-fallback">LK</span></div><div class="media-info"><div><div class="media-title">Loki</div><div class="media-sub">Rilis: 2021</div></div><button class="media-link media-pill-btn" data-copy="Loki (2021)">Show MCU • 2021</button></div></article>
-          <article class="media-card"><div class="media-cover"><span class="media-badge">Show 03</span><img src="https://i.redd.it/ywwaj2lkzore1.jpeg" alt="Moon Knight" loading="lazy"><span class="media-cover-fallback">MK</span></div><div class="media-info"><div><div class="media-title">Moon Knight</div><div class="media-sub">Rilis: 2022</div></div><button class="media-link media-pill-btn" data-copy="Moon Knight (2022)">Show MCU • 2022</button></div></article>
-        </div></div>
-        <div class="mcu-group reveal"><h3 class="mcu-group-title">Karakter Favorit</h3><div class="mcu-grid">
-          <article class="media-card"><div class="media-cover"><span class="media-badge">Karakter 01</span><img src="https://i.pinimg.com/736x/b2/6c/da/b26cda76bdd930d2ad740ad395f43778.jpg" alt="Kate Bishop" loading="lazy"><span class="media-cover-fallback">KB</span></div><div class="media-info"><div class="media-title">Kate Bishop</div><button class="media-link media-pill-btn" data-copy="Kate Bishop">Karakter MCU</button></div></article>
-          <article class="media-card"><div class="media-cover"><span class="media-badge">Karakter 02</span><img src="https://asset.kompas.com/crops/onvqHTn4BZJd0xQwsYlxvdtGYAY=/0x0:1405x937/1200x800/data/photo/2019/11/20/5dd504bb73dcb.jpg" alt="Tony Stark" loading="lazy"><span class="media-cover-fallback">TS</span></div><div class="media-info"><div class="media-title">Tony Stark</div><button class="media-link media-pill-btn" data-copy="Tony Stark">Karakter MCU</button></div></article>
-          <article class="media-card"><div class="media-cover"><span class="media-badge">Karakter 03</span><img src="https://i.redd.it/25ctlvy7v2xf1.jpeg" alt="Daredevil" loading="lazy"><span class="media-cover-fallback">DD</span></div><div class="media-info"><div class="media-title">Daredevil</div><button class="media-link media-pill-btn" data-copy="Daredevil">Karakter MCU</button></div></article>
-        </div></div>
+        <div class="section-header reveal">
+          <h2 class="section-title">Film Favorit Marvel Studio</h2>
+          <p class="section-desc">
+            MCU (Marvel Cinematic Universe)
+          </p>
+        </div>
       </div>
     </section>
+
     <section id="ucapan">
       <div class="container">
-        <div class="section-header reveal"><h2 class="section-title">Kartu Ucapan &amp; Pesan Pribadi</h2><p class="section-desc">Kirim ucapan, saran, atau pesan langsung ke email saya. Pesan tidak ditampilkan publik di halaman ini.</p></div>
+        <div class="section-header reveal">
+          <h2 class="section-title">Kartu Ucapan & Pesan Pribadi</h2>
+          <p class="section-desc">
+            Kirim ucapan, saran, atau pesan langsung ke email saya. Pesan tidak ditampilkan publik di halaman ini.
+          </p>
+        </div>
+
         <div class="greeting-layout">
-          <aside class="greeting-info-card reveal"><h3>Cara Kerja Pesan</h3><p>Pengunjung dapat menulis nama, email balasan (opsional), jenis kartu ucapan, serta isi pesan. Saat dikirim, pesan diteruskan langsung ke email pribadi saya.</p><div class="privacy-note"><strong>Privasi &amp; Balasan</strong>Hanya pemilik email yang mengakses kotak masuk untuk membaca dan membalas pesan.</div></aside>
+          <aside class="greeting-info-card reveal">
+            <h3>Cara Kerja Pesan</h3>
+            <p>
+              Pengunjung dapat menulis nama, email balasan (opsional), jenis kartu ucapan, serta isi pesan.
+              Saat dikirim, pesan diteruskan langsung ke email pribadi kamu.
+            </p>
+            <div class="privacy-note">
+              <strong>Privasi & Balasan</strong>
+              Hanya kamu yang mengakses kotak masuk email tersebut untuk membaca dan membalas pesan.
+            </div>
+          </aside>
+
           <form class="greeting-form-card reveal" id="greetingForm" action="https://formspree.io/f/xgaypqge" method="POST">
-            <div class="form-group"><label class="form-label" for="senderName">Nama Pengirim *</label><input class="form-control" id="senderName" name="name" maxlength="100" placeholder="Tulis namamu atau panggilan" required></div>
-            <div class="form-group"><label class="form-label" for="senderEmail">Email Kamu (opsional, untuk dibalas)</label><input class="form-control" id="senderEmail" name="email" type="email" placeholder="nama@contoh.com"></div>
-            <div class="form-group"><label class="form-label" for="cardType">Jenis Kartu Ucapan</label><select class="form-control" id="cardType" name="card_type"><option>Salam &amp; Silaturahmi</option><option>Ucapan Selamat / Apresiasi</option><option>Saran &amp; Masukan Website</option><option>Rekomendasi Lagu / Film / Game</option><option>Menyatakan perasaan</option></select></div>
-            <div class="form-group"><label class="form-label" for="messageText">Isi Ucapan atau Pesan *</label><textarea class="form-control" id="messageText" name="message" maxlength="600" placeholder="Tulis ucapan atau pesanmu di sini..." required></textarea></div>
-            <div class="form-footer"><span class="char-counter" id="charCounter">0 / 600 karakter</span><button class="btn btn-primary" id="submitBtn" type="submit">Kirim ke Email</button></div><div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            <div class="form-group">
+              <label class="form-label" for="senderName">Nama Pengirim *</label>
+              <input
+                type="text"
+                id="senderName"
+                name="name"
+                class="form-control"
+                placeholder="Tulis namamu atau panggilan"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="senderEmail">Email Kamu (opsional, untuk dibalas)</label>
+              <input
+                type="email"
+                id="senderEmail"
+                name="email"
+                class="form-control"
+                placeholder="nama@contoh.com"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cardType">Jenis Kartu Ucapan</label>
+              <select id="cardType" name="card_type" class="form-control">
+                <option value="Salam & Silaturahmi">Salam & Silaturahmi</option>
+                <option value="Ucapan Selamat / Apresiasi">Ucapan Selamat / Apresiasi</option>
+                <option value="Saran & Masukan Website">Saran & Masukan Website</option>
+                <option value="Rekomendasi Lagu / Film / Game">Rekomendasi Lagu / Film / Game</option>
+                <option value="Menyatakan perasaan">Menyatakan perasaan</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="messageText">Isi Ucapan atau Pesan *</label>
+              <textarea
+                id="messageText"
+                name="message"
+                class="form-control"
+                maxlength="600"
+                placeholder="Tulis ucapan atau pesanmu di sini..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-footer">
+              <span class="char-counter" id="charCounter">0 / 600 karakter</span>
+              <button type="submit" class="btn btn-primary" id="submitBtn">Kirim ke Email</button>
+            </div>
+
+            <div class="form-status" id="formStatus" role="status"></div>
           </form>
         </div>
       </div>
     </section>
+
     <section id="kontak">
       <div class="container">
-        <div class="section-header reveal"><h2 class="section-title">Kontak &amp; Media Sosial</h2><p class="section-desc">Kamu juga bisa menghubungi saya lewat WhatsApp atau email, maupun mampir ke akun media sosial saya.</p></div>
+        <div class="section-header reveal">
+          <h2 class="section-title">Kontak & Media Sosial</h2>
+          <p class="section-desc">
+            Kamu juga bisa menghubungi saya lewat WhatsApp atau email, maupun mampir ke akun media sosial saya
+            di bawah ini.
+          </p>
+        </div>
+
         <div class="contact-grid">
-          <article class="contact-item reveal"><div><div class="contact-label">WhatsApp 1</div><div class="contact-value">089668959382</div></div><div class="contact-actions"><a class="btn btn-primary btn-sm" href="https://wa.me/6289668959382" target="_blank" rel="noopener noreferrer">Chat WA</a><button class="btn btn-sm" data-copy="089668959382">Salin</button></div></article>
-          <article class="contact-item reveal"><div><div class="contact-label">WhatsApp 2</div><div class="contact-value">089675971600</div></div><div class="contact-actions"><a class="btn btn-primary btn-sm" href="https://wa.me/6289675971600" target="_blank" rel="noopener noreferrer">Chat WA</a><button class="btn btn-sm" data-copy="089675971600">Salin</button></div></article>
-          <article class="contact-item reveal"><div><div class="contact-label">Email</div><div class="contact-value">nizomalqoib95@gmail.com</div></div><div class="contact-actions"><a class="btn btn-primary btn-sm" href="mailto:nizomalqoib95@gmail.com">Kirim Email</a><button class="btn btn-sm" data-copy="nizomalqoib95@gmail.com">Salin</button></div></article>
-          <article class="contact-item reveal"><div><div class="contact-label">Instagram</div><div class="contact-value">@alqoib</div></div><div class="contact-actions"><a class="btn btn-sm" href="https://www.instagram.com/alqoib" target="_blank" rel="noopener noreferrer">Buka Instagram</a></div></article>
-          <article class="contact-item contact-wide reveal"><div><div class="contact-label">TikTok</div><div class="contact-value">@メRNzmメ</div></div><div class="contact-actions"><a class="btn btn-sm" href="https://www.tiktok.com/@1.handsome_boy" target="_blank" rel="noopener noreferrer">Buka TikTok</a></div></article>
+          <div class="contact-item reveal">
+            <div>
+              <div class="contact-label">WhatsApp 1</div>
+              <div class="contact-value">089668959382</div>
+            </div>
+            <div class="contact-actions">
+              <a href="https://wa.me/6289668959382" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Chat WA</a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('089668959382', 'Nomor WA 1 disalin')">Salin</button>
+            </div>
+          </div>
+
+          <div class="contact-item reveal">
+            <div>
+              <div class="contact-label">WhatsApp 2</div>
+              <div class="contact-value">089675971600</div>
+            </div>
+            <div class="contact-actions">
+              <a href="https://wa.me/6289675971600" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Chat WA</a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('089675971600', 'Nomor WA 2 disalin')">Salin</button>
+            </div>
+          </div>
+
+          <div class="contact-item reveal">
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">nizomalqoib95@gmail.com</div>
+            </div>
+            <div class="contact-actions">
+              <a href="mailto:nizomalqoib95@gmail.com" class="btn btn-primary btn-sm">Kirim Email</a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('nizomalqoib95@gmail.com', 'Email disalin')">Salin</button>
+            </div>
+          </div>
+
+          <div class="contact-item reveal">
+            <div>
+              <div class="contact-label">Instagram</div>
+              <div class="contact-value">@alqoib</div>
+            </div>
+            <div class="contact-actions">
+              <a href="https://www.instagram.com/alqoib?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Buka Instagram</a>
+            </div>
+          </div>
+
+          <div class="contact-item contact-wide reveal">
+            <div>
+              <div class="contact-label">TikTok</div>
+              <div class="contact-value">@メRNzmメ</div>
+            </div>
+            <div class="contact-actions">
+              <a href="https://www.tiktok.com/@1.handsome_boy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Buka TikTok</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
-  <footer><div class="container">© <span id="year"></span> M. Nizom Al Qoib • 10 RPL 2 SMK Bina Cipta Palembang</div></footer>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> M. Nizom Al Qoib • 10 RPL 2 SMK Bina Cipta Palembang</p>
+    </div>
+  </footer>
+
   <button class="top-btn" id="topBtn" type="button" aria-label="Kembali ke atas">↑</button>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast">Tersalin</div>
+
   <script>
-    const $ = (selector) => document.querySelector(selector);
-    const $$ = (selector) => document.querySelectorAll(selector);
-    $("#year").textContent = new Date().getFullYear();
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    const navLinks = $("#navLinks");
-    const menuBtn = $("#menuBtn");
-    menuBtn.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-    navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
-    }));
+    // Scroll progress bar
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
 
-    const themeBtn = $("#themeBtn");
-    const savedTheme = localStorage.getItem("nizom-theme");
-    if (savedTheme === "light") document.documentElement.removeAttribute("data-theme");
-    themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀ Mode Terang" : "☾ Mode Gelap";
-    themeBtn.addEventListener("click", () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (isDark) document.documentElement.removeAttribute("data-theme");
-      else document.documentElement.setAttribute("data-theme", "dark");
-      localStorage.setItem("nizom-theme", isDark ? "light" : "dark");
-      themeBtn.textContent = isDark ? "☾ Mode Gelap" : "☀ Mode Terang";
+      const topBtn = document.getElementById('topBtn');
+      if (scrollTop > 280) {
+        topBtn.classList.add('show');
+      } else {
+        topBtn.classList.remove('show');
+      }
     });
 
-    const progress = $("#scrollProgress");
-    const topBtn = $("#topBtn");
-    window.addEventListener("scroll", () => {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = `${maxScroll > 0 ? window.scrollY / maxScroll * 100 : 0}%`;
-      topBtn.classList.toggle("show", window.scrollY > 280);
-    }, { passive: true });
-    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    // Menu mobile
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
 
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
       });
-    }, { threshold: .1 });
-    $$(".reveal:not(.visible)").forEach((element) => revealObserver.observe(element));
+    });
 
-    const songCards = $$("#songGrid .media-card");
-    const songCount = $("#songCount");
-    $("#songSearch").addEventListener("input", (event) => {
-      const keyword = event.target.value.trim().toLowerCase();
+    // Mode gelap / terang (default: gelap/hitam)
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('nizom-theme');
+
+    if (savedTheme === 'light') {
+      document.documentElement.removeAttribute('data-theme');
+      themeBtn.textContent = '☾ Mode Gelap';
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = '☀ Mode Terang';
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        themeBtn.textContent = '☾ Mode Gelap';
+        localStorage.setItem('nizom-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀ Mode Terang';
+        localStorage.setItem('nizom-theme', 'dark');
+      }
+    });
+
+    // Animasi muncul saat di-scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+
+    // Pencarian lagu favorit
+    const songSearch = document.getElementById('songSearch');
+    const songCards = document.querySelectorAll('#songGrid .media-card');
+    const songCount = document.getElementById('songCount');
+
+    songSearch.addEventListener('input', () => {
+      const keyword = songSearch.value.trim().toLowerCase();
       let visibleCount = 0;
+
       songCards.forEach((card) => {
-        const match = (card.dataset.search || "").includes(keyword);
-        card.classList.toggle("hidden", !match);
+        const hay = card.getAttribute('data-search') || '';
+        const match = !keyword || hay.includes(keyword);
+        card.classList.toggle('hidden', !match);
         if (match) visibleCount += 1;
       });
+
       songCount.textContent = `Menampilkan ${visibleCount} dari ${songCards.length} lagu`;
     });
-    const songCarousel = $("#songGrid");
-    $("#slideSongLeft").addEventListener("click", () => songCarousel.scrollBy({ left: -240, behavior: "smooth" }));
-    $("#slideSongRight").addEventListener("click", () => songCarousel.scrollBy({ left: 240, behavior: "smooth" }));
 
-    $$(".media-cover img").forEach((image) => image.addEventListener("error", () => {
-      image.style.display = "none";
-      image.nextElementSibling.style.display = "block";
-    }));
+    // Tombol geser kiri / kanan pada kartu lagu
+    const songCarousel = document.getElementById('songGrid');
+    const slideSongLeft = document.getElementById('slideSongLeft');
+    const slideSongRight = document.getElementById('slideSongRight');
 
-    let toastTimer;
-    async function copyText(text, message = "Tersalin") {
-      try {
-        if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
-        else {
-          const field = document.createElement("textarea");
-          field.value = text;
-          field.style.position = "fixed";
-          field.style.opacity = "0";
-          document.body.append(field);
-          field.select();
-          const copied = document.execCommand("copy");
-          field.remove();
-          if (!copied) throw new Error("Clipboard tidak tersedia");
-        }
-        const toast = $("#toast");
-        toast.textContent = message;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
-      } catch {
-        const toast = $("#toast");
-        toast.textContent = "Tidak dapat menyalin teks";
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
-      }
+    if (slideSongLeft && slideSongRight && songCarousel) {
+      slideSongLeft.addEventListener('click', () => {
+        songCarousel.scrollBy({ left: -260, behavior: 'smooth' });
+      });
+      slideSongRight.addEventListener('click', () => {
+        songCarousel.scrollBy({ left: 260, behavior: 'smooth' });
+      });
     }
-    $$("[data-copy]").forEach((button) => button.addEventListener("click", () => copyText(button.dataset.copy, "Link / teks disalin")));
 
-    const messageText = $("#messageText");
-    const charCounter = $("#charCounter");
-    messageText.addEventListener("input", () => { charCounter.textContent = `${messageText.value.length} / 600 karakter`; });
-    const greetingForm = $("#greetingForm");
-    const formStatus = $("#formStatus");
-    const submitBtn = $("#submitBtn");
-    greetingForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+    // Penghitung karakter & kirim kartu ucapan ke Formspree
+    const messageText = document.getElementById('messageText');
+    const charCounter = document.getElementById('charCounter');
+    const greetingForm = document.getElementById('greetingForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    messageText.addEventListener('input', () => {
+      charCounter.textContent = `${messageText.value.length} / 600 karakter`;
+    });
+
+    greetingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const actionUrl = greetingForm.getAttribute('action');
+      const nameVal = document.getElementById('senderName').value.trim();
+      const msgVal = messageText.value.trim();
+
+      if (!nameVal || !msgVal) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = 'Nama pengirim dan isi pesan wajib diisi.';
+        return;
+      }
+
       submitBtn.disabled = true;
-      submitBtn.textContent = "Mengirim...";
-      formStatus.className = "form-status";
-      formStatus.textContent = "";
+      submitBtn.textContent = 'Mengirim...';
+      formStatus.className = 'form-status';
+      formStatus.textContent = '';
+
       try {
-        const response = await fetch(greetingForm.action, {
-          method: "POST",
-          headers: { Accept: "application/json" },
+        const res = await fetch(actionUrl, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
           body: new FormData(greetingForm)
         });
-        if (!response.ok) throw new Error("Pengiriman ditolak");
-        greetingForm.reset();
-        charCounter.textContent = "0 / 600 karakter";
-        formStatus.className = "form-status success";
-        formStatus.textContent = "Kartu ucapan terkirim ke email. Terima kasih!";
-      } catch {
-        formStatus.className = "form-status error";
-        formStatus.textContent = "Pengiriman belum berhasil. Coba lagi atau kirim lewat email langsung.";
+
+        if (res.ok) {
+          greetingForm.reset();
+          charCounter.textContent = '0 / 600 karakter';
+          formStatus.className = 'form-status success';
+          formStatus.textContent = 'Kartu ucapan terkirim ke email! Hanya pemilik email yang dapat membacanya.';
+        } else {
+          formStatus.className = 'form-status error';
+          formStatus.textContent = 'Pengiriman belum berhasil. Coba lagi atau kirim lewat email langsung.';
+        }
+      } catch (err) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = 'Terjadi gangguan jaringan saat mengirim pesan.';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Kirim ke Email";
+        submitBtn.textContent = 'Kirim ke Email';
       }
     });
+
+    // Tombol kembali ke atas
+    const topBtn = document.getElementById('topBtn');
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Salin teks + notifikasi toast
+    let toastTimer;
+    function copyText(text, message) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+
+      const toast = document.getElementById('toast');
+      toast.textContent = message || 'Tersalin';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
   </script>
 </body>
 </html>
